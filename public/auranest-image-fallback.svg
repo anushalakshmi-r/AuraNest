@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title">
+  <title id="title">AuraNest home and living collection</title>
+  <rect width="800" height="1000" fill="#f1e9df"/>
+  <path d="M0 620h800v380H0z" fill="#e7d8c8"/>
+  <path d="M122 304h556v316H122z" fill="#fbf8f3"/>
+  <path d="M154 334h228v250H154z" fill="#d8c5b2"/>
+  <path d="M414 334h232v250H414z" fill="#eee5da"/>
+  <path d="m109 622 51-132h292l55 132" fill="#ad7964"/>
+  <path d="M270 632h240v228H270z" fill="#b9a18b"/>
+  <path d="M245 857h294" stroke="#8e7765" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="578" cy="750" r="52" fill="#c79275"/>
+  <path d="M577 690c-32-37-22-77 0-105 23 30 33 67 0 105z" fill="#8a8873"/>
+</svg>

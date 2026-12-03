@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 88" role="img" aria-labelledby="title">
+  <title id="title">AuraNest</title>
+  <g fill="none" stroke="#f0c5ad" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+    <path d="M16 70V42a28 28 0 0 1 56 0v28"/>
+    <path d="m27 48 17-14 17 14v22H27z"/>
+    <path d="M39 70V54h10v16"/>
+  </g>
+  <text x="88" y="52" fill="#fbf8f3" font-family="Georgia,serif" font-size="38" letter-spacing="1.5">AuraNest</text>
+  <text x="91" y="73" fill="#d2cbc1" font-family="Arial,sans-serif" font-size="9" letter-spacing="3.1">HOME &amp; LIVING</text>
+</svg>

@@ -317,17 +317,17 @@ class StoreApiTests(TestCase):
     def test_django_admin_login_and_store_model_management(self):
         from .models import Category, Order, PaymentTransaction, Product
 
-        unauthenticated = self.client.get("/admin/")
-        login_page = self.client.get("/admin/login/")
+        unauthenticated = self.client.get("/django-admin/")
+        login_page = self.client.get("/django-admin/login/")
         User.objects.create_superuser(username="admin@example.com", email="admin@example.com", password="StrongPassword!42")
-        authenticated = self.client.post("/admin/login/", {
-            "username": "admin@example.com", "password": "StrongPassword!42", "next": "/admin/",
+        authenticated = self.client.post("/django-admin/login/", {
+            "username": "admin@example.com", "password": "StrongPassword!42", "next": "/django-admin/",
         }, follow=True)
 
         self.assertEqual(unauthenticated.status_code, 302)
         self.assertEqual(login_page.status_code, 200)
         self.assertEqual(authenticated.status_code, 200)
-        self.assertEqual(authenticated.request["PATH_INFO"], "/admin/")
+        self.assertEqual(authenticated.request["PATH_INFO"], "/django-admin/")
         self.assertIn(Product, admin.site._registry)
         self.assertIn(Category, admin.site._registry)
         self.assertIn(Order, admin.site._registry)
@@ -354,8 +354,8 @@ class StoreApiTests(TestCase):
         )
         self.assertEqual(str(order), f"Order #{order.pk} - {order.user} - Rs.3200.00")
         self.assertEqual(str(payment), "pay_admin_test - Rs.3200.00 - pending")
-        orders_page = self.client.get("/admin/store/order/")
-        payments_page = self.client.get("/admin/store/paymenttransaction/")
+        orders_page = self.client.get("/django-admin/store/order/")
+        payments_page = self.client.get("/django-admin/store/paymenttransaction/")
         self.assertEqual(orders_page.status_code, 200)
         self.assertContains(orders_page, "Admin test order")
         self.assertContains(orders_page, str(order.pk))
@@ -364,9 +364,9 @@ class StoreApiTests(TestCase):
 
     def test_django_admin_product_edits_are_returned_by_the_storefront_api(self):
         User.objects.create_superuser(username="admin@example.com", email="admin@example.com", password="StrongPassword!42")
-        self.client.post("/admin/login/", {"username": "admin@example.com", "password": "StrongPassword!42"})
+        self.client.post("/django-admin/login/", {"username": "admin@example.com", "password": "StrongPassword!42"})
 
-        saved = self.client.post("/admin/store/product/add/", {
+        saved = self.client.post("/django-admin/store/product/add/", {
             "name": "Admin-managed table lamp",
             "slug": "",
             "category": str(self.category.pk),

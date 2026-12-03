@@ -19,7 +19,7 @@ AuraNest is a React + Tailwind storefront backed by a Django REST Framework API 
    ```
 
 2. Copy `.env.example` to `.env` and set a unique `DJANGO_SECRET_KEY`, the database credentials, allowed hosts, and (optionally) email and Razorpay test credentials.
-3. Set up and start the API:
+3. Set up and start Django:
 
    ```powershell
    py -3.12 -m venv .venv
@@ -35,19 +35,24 @@ AuraNest is a React + Tailwind storefront backed by a Django REST Framework API 
 
    ```powershell
    npm install
+   npm run build
    npm run dev
    ```
 
-   Visit `http://localhost:5173`. The Vite development server proxies `/api` requests to Django at `http://127.0.0.1:8000`.
+   The Django server serves the built storefront at `http://localhost:8000`; the Vite development server at `http://localhost:5173` proxies `/api` requests to Django.
 
 If MySQL reports `Access denied ... (using password: NO)`, `DB_PASSWORD` was empty when Django started. Set it in the project `.env` to the password for the configured MySQL user; an empty shell variable now falls back to `.env`. Confirm MySQL is running and that the configured user can access `DB_NAME`, then rerun `python manage.py migrate`.
 
-The AuraNest storefront dashboard is at `http://localhost:5173/admin` and requires a staff account. Django's built-in administration is at `http://localhost:8000/admin/` (the legacy `/django-admin/` alias remains available); it requires a Django superuser. Create one with `python manage.py createsuperuser` if the database has none. No default admin password is shipped.
+The AuraNest storefront dashboard is at `http://localhost:5173/admin` in development and requires a staff account. Django's built-in administration is at `http://localhost:8000/django-admin/`; it requires a Django superuser. In a single-service deployment, the storefront dashboard uses `/admin/` and Django's built-in administration remains at `/django-admin/`. Create a superuser with `python manage.py createsuperuser` if the database has none. No default admin password is shipped.
 
 ## Environment
 
 | Variable | Purpose |
 | --- | --- |
+| `SECRET_KEY` | Django signing key (takes precedence over `DJANGO_SECRET_KEY`) |
+| `DEBUG` | Debug mode; set to `False` in production (takes precedence over `DJANGO_DEBUG`) |
+| `ALLOWED_HOSTS` | Comma-separated hostnames; `RENDER_EXTERNAL_HOSTNAME` is also allowed |
+| `DATABASE_URL` | PostgreSQL connection URL for deployment; without it, explicit local `DB_ENGINE` settings are preserved or SQLite is used |
 | `DJANGO_SECRET_KEY` | Django signing key; use a long random secret in production |
 | `DJANGO_DEBUG` | Debug mode (`False` in production) |
 | `DJANGO_ALLOWED_HOSTS` | Comma-separated backend hostnames |
@@ -60,7 +65,7 @@ The AuraNest storefront dashboard is at `http://localhost:5173/admin` and requir
 
 Logo uploads are available in the storefront admin under **Customize**. Choose an image (PNG, JPEG, or WebP, up to 5 MB), preview the saved draft, then publish it with the other storefront settings. Social profile links for Instagram, Facebook, Pinterest, and YouTube are configurable there; leave them blank until the real AuraNest profile URLs are available. Set WhatsApp's business phone in international format beginning with `+` and including the country code; the storefront generates a `wa.me` link from the number. Missing profiles stay visible as disabled icons, not placeholder links. In development, Django serves uploads under `/media/` when `DEBUG=True`, and Vite proxies that path to the API. In production, configure durable media storage and serve `/media/` through the deployment’s media host.
 
-For production, serve the built `dist/` directory from a web server/CDN, route `/api/` to Django, set HTTPS, configure SMTP and payment credentials, and use `DEBUG=False`. Configure backups for MySQL and protect the Django admin and secrets appropriately.
+For production, build the React storefront with `npm ci && npm run build`, then install Python requirements, run `python manage.py collectstatic --noinput`, and apply migrations. Render's Python native runtime includes Node.js and npm for this combined build. Django serves the storefront and collected assets from the same service through WhiteNoise; configure Gunicorn with `config.wsgi:application`. Set HTTPS, configure PostgreSQL through `DATABASE_URL`, SMTP and payment credentials, and use `DEBUG=False`. Configure durable media storage for uploaded logos and protect the Django admin and secrets appropriately.
 
 ## Database structure
 
